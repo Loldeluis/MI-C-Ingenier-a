@@ -10,4 +10,7 @@ export default defineCliConfig({
     projectId,
     dataset: process.env.SANITY_STUDIO_DATASET ?? "production",
   },
+  project: {
+    basePath: process.env.SANITY_STUDIO_BASE_PATH ?? "/MI-C-Ingenier-a/admin",
+  },
 });

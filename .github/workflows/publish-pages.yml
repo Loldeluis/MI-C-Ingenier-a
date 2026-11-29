@@ -60,6 +60,7 @@ jobs:
         run: |
           npm ci
           npm run build -- dist --yes
+          node ./fix-pages-paths.mjs
           mkdir -p ../site/admin
           cp -R dist/. ../site/admin/
       - name: Upload static site
