@@ -1,0 +1,1 @@
+Antes de actuar, sigue `AGENTS.md`: consulta `wiki://index`, luego `wiki_read` para `instrucciones.md` y `tareas.md`, y busca conocimiento relacionado. El cerebro se conecta por el servidor MCP `arnes-ia` de `.vscode/mcp.json`. Si no está disponible, detente y avisa; no afirmes haberlo leído.
