@@ -55,6 +55,7 @@ jobs:
         env:
           SANITY_STUDIO_PROJECT_ID: ${{ vars.SANITY_STUDIO_PROJECT_ID }}
           SANITY_STUDIO_DATASET: ${{ vars.SANITY_STUDIO_DATASET }}
+          SANITY_STUDIO_BASEPATH: /MI-C-Ingenier-a/admin
           SANITY_STUDIO_BASE_PATH: /MI-C-Ingenier-a/admin
           SANITY_STUDIO_PREVIEW_URL: https://loldeluis.github.io/MI-C-Ingenier-a/
         run: |
