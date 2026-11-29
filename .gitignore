@@ -1,1 +1,5 @@
 /.vscode/mcp.json
+/studio/node_modules/
+/studio/dist/
+/studio/.sanity/
+/studio/.env

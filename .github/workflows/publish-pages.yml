@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "site/**"
+      - "studio/**"
       - ".github/workflows/publish-pages.yml"
   workflow_dispatch:
 
@@ -30,6 +31,37 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+      - name: Configure public CMS client
+        env:
+          SANITY_STUDIO_PROJECT_ID: ${{ vars.SANITY_STUDIO_PROJECT_ID }}
+          SANITY_STUDIO_DATASET: ${{ vars.SANITY_STUDIO_DATASET }}
+        run: |
+          dataset="${SANITY_STUDIO_DATASET:-production}"
+          if [ -n "$SANITY_STUDIO_PROJECT_ID" ]; then
+            [[ "$SANITY_STUDIO_PROJECT_ID" =~ ^[a-z0-9]{8}$ ]] || { echo "::error::SANITY_STUDIO_PROJECT_ID must be an 8-character Sanity project ID."; exit 1; }
+            [[ "$dataset" =~ ^[a-z0-9_-]+$ ]] || { echo "::error::SANITY_STUDIO_DATASET contains invalid characters."; exit 1; }
+          fi
+          node -e 'const fs=require("node:fs"); fs.writeFileSync("site/cms-config.js", `window.MIC_CMS_CONFIG = ${JSON.stringify({projectId:process.env.SANITY_STUDIO_PROJECT_ID || "",dataset:process.env.SANITY_STUDIO_DATASET || "production"})};\n`);'
+      - name: Set up Node.js
+        if: ${{ vars.SANITY_STUDIO_PROJECT_ID != '' }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: studio/package-lock.json
+      - name: Build authenticated Sanity Studio
+        if: ${{ vars.SANITY_STUDIO_PROJECT_ID != '' }}
+        working-directory: studio
+        env:
+          SANITY_STUDIO_PROJECT_ID: ${{ vars.SANITY_STUDIO_PROJECT_ID }}
+          SANITY_STUDIO_DATASET: ${{ vars.SANITY_STUDIO_DATASET }}
+          SANITY_STUDIO_BASE_PATH: /MI-C-Ingenier-a/admin
+          SANITY_STUDIO_PREVIEW_URL: https://loldeluis.github.io/MI-C-Ingenier-a/
+        run: |
+          npm ci
+          npm run build -- dist --yes
+          mkdir -p ../site/admin
+          cp -R dist/. ../site/admin/
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:

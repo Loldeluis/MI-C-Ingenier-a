@@ -103,6 +103,24 @@ svg {
   backdrop-filter: blur(14px);
 }
 
+.cms-status {
+  padding: 11px 24px;
+  color: var(--navy);
+  background: var(--blue-light);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.cms-status[data-state="error"] {
+  color: var(--white);
+  background: var(--navy);
+}
+
+.cms-hidden {
+  display: none !important;
+}
+
 .header-inner {
   display: flex;
   min-height: 82px;
@@ -132,6 +150,13 @@ svg {
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 3.1px;
+}
+
+.brand-image {
+  width: auto;
+  max-width: 150px;
+  max-height: 48px;
+  object-fit: contain;
 }
 
 .primary-navigation {
@@ -246,9 +271,13 @@ h1 {
   font-size: clamp(46px, 5.4vw, 72px);
 }
 
-h1 span,
-h2 span {
+h1 .heading-accent,
+h2 .heading-accent {
   color: var(--blue);
+}
+
+.heading-line {
+  display: block;
 }
 
 .hero-description {
@@ -410,6 +439,18 @@ h2 {
   line-height: 1.85;
 }
 
+.contact-email {
+  display: inline-block;
+  margin-top: 20px;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.contact-email[hidden] {
+  display: none;
+}
+
 .intro-grid .section-copy {
   max-width: 570px;
 }
@@ -530,6 +571,14 @@ h2 {
   margin: 18px 0 0;
   color: var(--ink-soft);
   font-size: 11px;
+}
+
+.empty-content {
+  grid-column: 1 / -1;
+  padding: 24px;
+  border: 1px dashed var(--line);
+  color: var(--ink-soft);
+  font-size: 13px;
 }
 
 .projects-heading {
@@ -806,6 +855,10 @@ h2 {
   color: #b8cee3;
 }
 
+.brand-footer .brand-image {
+  filter: brightness(0) invert(1);
+}
+
 .brand-footer .brand-mark span {
   color: #72ade1;
 }
@@ -825,6 +878,17 @@ h2 {
   font-size: 12px;
   font-weight: 700;
   transition: color 160ms ease;
+}
+
+.admin-link {
+  color: #b8cee3;
+  font-size: 11px;
+  font-weight: 700;
+  transition: color 160ms ease;
+}
+
+.admin-link:hover {
+  color: var(--white);
 }
 
 .back-to-top span {
@@ -1097,6 +1161,10 @@ h2 {
 
   .footer-main > p {
     display: none;
+  }
+
+  .admin-link {
+    font-size: 10px;
   }
 
   .footer-bottom {

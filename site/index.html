@@ -6,9 +6,11 @@
     <meta name="theme-color" content="#102b4e">
     <meta name="description" content="MI&C Ingeniería. Conoce nuestros servicios y proyectos.">
     <title>MI&C Ingeniería | Proyectos que construyen confianza</title>
-    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link id="site-favicon" rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <script src="cms-config.js"></script>
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
+    <script src="cms.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -16,8 +18,9 @@
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="#inicio" aria-label="MI&C Ingeniería, inicio">
-          <span class="brand-mark" aria-hidden="true">M<span>I</span>&amp;C</span>
-          <span class="brand-name">INGENIERÍA</span>
+          <img class="brand-image" data-cms-image="brand.logoUrl" data-cms-alt="brand.mark" alt="" hidden>
+          <span class="brand-mark" data-cms-text="brand.mark" aria-hidden="true">M<span>I</span>&amp;C</span>
+          <span class="brand-name" data-cms-text="brand.subtitle">INGENIERÍA</span>
         </a>
 
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
@@ -34,55 +37,56 @@
         </nav>
       </div>
     </header>
+    <div class="cms-status" data-cms-status role="status" hidden></div>
 
     <main id="contenido">
-      <section class="hero section-shell" id="inicio">
+      <section class="hero section-shell" id="inicio" data-cms-section="hero">
         <div class="container hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow"><span class="eyebrow-line"></span> MI&amp;C INGENIERÍA · SOLUCIONES Y PROYECTOS</p>
-            <h1>Ideas sólidas.<br><span>Proyectos que avanzan.</span></h1>
-            <p class="hero-description">Ingeniería pensada para convertir cada desafío en un espacio construido con propósito.</p>
+            <p class="eyebrow"><span class="eyebrow-line"></span> <span data-cms-text="hero.eyebrow">MI&amp;C INGENIERÍA · SOLUCIONES Y PROYECTOS</span></p>
+            <h1><span class="heading-line" data-cms-text="hero.titleFirst">Ideas sólidas.</span><span class="heading-line heading-accent" data-cms-text="hero.titleSecond">Proyectos que avanzan.</span></h1>
+            <p class="hero-description" data-cms-text="hero.description">Ingeniería pensada para convertir cada desafío en un espacio construido con propósito.</p>
             <div class="hero-actions">
-              <a class="button" href="#proyectos">Explorar proyectos <span aria-hidden="true">↗</span></a>
-              <a class="text-link" href="#servicios">Conoce nuestros servicios <span aria-hidden="true">↓</span></a>
+              <a class="button" data-cms-href="hero.primaryHref" href="#proyectos"><span data-cms-text="hero.primaryLabel">Explorar proyectos</span> <span aria-hidden="true">↗</span></a>
+              <a class="text-link" data-cms-href="hero.secondaryHref" href="#servicios"><span data-cms-text="hero.secondaryLabel">Conoce nuestros servicios</span> <span aria-hidden="true">↓</span></a>
             </div>
             <div class="hero-note">
               <span class="note-icon" aria-hidden="true">✳</span>
-              <p>Planeación cuidadosa.<br><strong>Ingeniería para avanzar.</strong></p>
+              <p><span data-cms-text="hero.noteFirst">Planeación cuidadosa.</span><br><strong data-cms-text="hero.noteSecond">Ingeniería para avanzar.</strong></p>
             </div>
           </div>
 
           <div class="hero-art">
-            <div class="art-label"><span></span> DISEÑO · DETALLE · EJECUCIÓN</div>
-            <img src="images/hero-engineering.svg" alt="Ilustración conceptual de una estructura arquitectónica en planos">
-            <div class="art-caption"><span>01</span> Construimos con visión de futuro</div>
+            <div class="art-label"><span></span> <span data-cms-text="hero.artLabel">DISEÑO · DETALLE · EJECUCIÓN</span></div>
+            <img data-cms-image="hero.imageUrl" data-cms-alt="hero.imageAlt" src="images/hero-engineering.svg" alt="Ilustración conceptual de una estructura arquitectónica en planos">
+            <div class="art-caption"><span>01</span> <span data-cms-text="hero.caption">Construimos con visión de futuro</span></div>
           </div>
         </div>
         <div class="hero-bottom-rule" aria-hidden="true"></div>
       </section>
 
-      <section class="intro section-padding" id="nosotros">
+      <section class="intro section-padding" id="nosotros" data-cms-section="about">
         <div class="container intro-grid">
-          <p class="eyebrow"><span class="eyebrow-line"></span> INGENIERÍA CON VISIÓN</p>
+          <p class="eyebrow"><span class="eyebrow-line"></span> <span data-cms-text="about.eyebrow">INGENIERÍA CON VISIÓN</span></p>
           <div>
-            <h2>Un buen proyecto empieza con <span>las preguntas correctas.</span></h2>
-            <p class="section-copy">Cada obra tiene sus propios retos. Acompañamos el proceso con una mirada integral, atención al detalle y soluciones pensadas para las necesidades de cada cliente.</p>
+            <h2><span class="heading-line" data-cms-text="about.title">Un buen proyecto empieza con</span> <span class="heading-line heading-accent" data-cms-text="about.accent">las preguntas correctas.</span></h2>
+            <p class="section-copy" data-cms-text="about.description">Cada obra tiene sus propios retos. Acompañamos el proceso con una mirada integral, atención al detalle y soluciones pensadas para las necesidades de cada cliente.</p>
           </div>
           <div class="intro-index" aria-hidden="true">MI&amp;C<br><span>01 — 03</span></div>
         </div>
       </section>
 
-      <section class="services section-padding" id="servicios">
+      <section class="services section-padding" id="servicios" data-cms-section="services">
         <div class="container">
           <div class="section-heading">
             <div>
-              <p class="eyebrow"><span class="eyebrow-line"></span> LO QUE HACEMOS</p>
-              <h2>Soluciones para cada<br><span>etapa del proyecto.</span></h2>
+              <p class="eyebrow"><span class="eyebrow-line"></span> <span data-cms-text="servicesSection.eyebrow">LO QUE HACEMOS</span></p>
+              <h2><span class="heading-line" data-cms-text="servicesSection.title">Soluciones para cada</span><span class="heading-line heading-accent" data-cms-text="servicesSection.accent">etapa del proyecto.</span></h2>
             </div>
-            <p class="section-copy">Un enfoque coordinado desde la idea inicial hasta los detalles que hacen posible su ejecución.</p>
+            <p class="section-copy" data-cms-text="servicesSection.description">Un enfoque coordinado desde la idea inicial hasta los detalles que hacen posible su ejecución.</p>
           </div>
 
-          <div class="service-grid">
+          <div class="service-grid" data-cms-list="services">
             <article class="service-card">
               <span class="card-number">01 / PLANEAR</span>
               <div class="service-icon" aria-hidden="true">
@@ -111,28 +115,28 @@
               <a href="#contacto" aria-label="Consultar sobre supervisión y asesoría">Consultar <span aria-hidden="true">↗</span></a>
             </article>
           </div>
-          <p class="content-disclaimer">Textos de muestra: confirmar y ajustar los servicios ofrecidos antes de publicar la versión final.</p>
+          <p class="content-disclaimer" data-cms-text="servicesSection.disclaimer">Textos de muestra: confirmar y ajustar los servicios ofrecidos antes de publicar la versión final.</p>
         </div>
       </section>
 
-      <section class="projects section-padding" id="proyectos">
+      <section class="projects section-padding" id="proyectos" data-cms-section="projects">
         <div class="container">
           <div class="section-heading projects-heading">
             <div>
-              <p class="eyebrow"><span class="eyebrow-line"></span> UNA MIRADA A NUESTRO TRABAJO</p>
-              <h2>Proyectos con<br><span>intención y detalle.</span></h2>
+              <p class="eyebrow"><span class="eyebrow-line"></span> <span data-cms-text="projectsSection.eyebrow">UNA MIRADA A NUESTRO TRABAJO</span></p>
+              <h2><span class="heading-line" data-cms-text="projectsSection.title">Proyectos con</span><span class="heading-line heading-accent" data-cms-text="projectsSection.accent">intención y detalle.</span></h2>
             </div>
-            <p class="section-copy">Cada proyecto responde a una necesidad diferente. Aquí puedes descubrir nuestra manera de abordar cada reto.</p>
+            <p class="section-copy" data-cms-text="projectsSection.description">Cada proyecto responde a una necesidad diferente. Aquí puedes descubrir nuestra manera de abordar cada reto.</p>
           </div>
 
           <div class="project-filters" role="group" aria-label="Filtrar proyectos">
-            <button class="filter-button is-active" type="button" data-filter="todos" aria-pressed="true">Todos <span>03</span></button>
+            <button class="filter-button is-active" type="button" data-filter="todos" aria-pressed="true"><span data-cms-text="projectsSection.allFilterLabel">Todos</span> <span data-project-count>03</span></button>
             <button class="filter-button" type="button" data-filter="edificacion" aria-pressed="false">Edificación</button>
             <button class="filter-button" type="button" data-filter="industrial" aria-pressed="false">Industrial</button>
             <button class="filter-button" type="button" data-filter="diseno" aria-pressed="false">Diseño</button>
           </div>
 
-          <div class="project-grid" aria-live="polite">
+          <div class="project-grid" data-cms-list="projects" aria-live="polite">
             <article class="project-card" data-category="edificacion">
               <a class="project-image" href="#contacto" aria-label="Consultar sobre el proyecto ilustrativo de edificación">
                 <img src="images/project-edificacion.svg" alt="Ilustración conceptual de un edificio de varios niveles">
@@ -158,43 +162,44 @@
               <div class="project-details"><span>DISEÑO <span aria-hidden="true">·</span> MUESTRA</span><h3>Un lugar, nuevas posibilidades</h3><p>Diseño y planificación para aprovechar cada espacio.</p></div>
             </article>
           </div>
-          <p class="content-disclaimer">Proyectos e ilustraciones demostrativos; sustituir por trabajos reales y autorizados de MI&amp;C Ingeniería.</p>
+          <p class="content-disclaimer" data-cms-text="projectsSection.disclaimer">Proyectos e ilustraciones demostrativos; sustituir por trabajos reales y autorizados de MI&amp;C Ingeniería.</p>
         </div>
       </section>
 
-      <section class="closing-banner" aria-label="Llamado a la acción">
+      <section class="closing-banner" data-cms-section="cta" aria-label="Llamado a la acción">
         <div class="container closing-inner">
-          <p class="eyebrow"><span class="eyebrow-line"></span> EL SIGUIENTE PASO EMPIEZA AQUÍ</p>
+          <p class="eyebrow"><span class="eyebrow-line"></span> <span data-cms-text="callToAction.eyebrow">EL SIGUIENTE PASO EMPIEZA AQUÍ</span></p>
           <div class="closing-copy">
-            <h2>¿Tienes un proyecto<br><span>en mente?</span></h2>
-            <a class="button button-light" href="#contacto">Conversemos <span aria-hidden="true">↗</span></a>
+            <h2><span class="heading-line" data-cms-text="callToAction.title">¿Tienes un proyecto</span><span class="heading-line heading-accent" data-cms-text="callToAction.accent">en mente?</span></h2>
+            <a class="button button-light" data-cms-href="callToAction.buttonHref" href="#contacto"><span data-cms-text="callToAction.buttonLabel">Conversemos</span> <span aria-hidden="true">↗</span></a>
           </div>
           <span class="closing-mark" aria-hidden="true">MI&amp;C</span>
         </div>
       </section>
 
-      <section class="contact section-padding" id="contacto">
+      <section class="contact section-padding" id="contacto" data-cms-section="contact">
         <div class="container contact-grid">
           <div>
-            <p class="eyebrow"><span class="eyebrow-line"></span> HABLEMOS</p>
-            <h2>Cuéntanos qué<br><span>quieres construir.</span></h2>
-            <p class="section-copy">Comparte los detalles de tu idea y demos juntos el primer paso.</p>
+            <p class="eyebrow"><span class="eyebrow-line"></span> <span data-cms-text="contact.eyebrow">HABLEMOS</span></p>
+            <h2><span class="heading-line" data-cms-text="contact.title">Cuéntanos qué</span><span class="heading-line heading-accent" data-cms-text="contact.accent">quieres construir.</span></h2>
+            <p class="section-copy" data-cms-text="contact.description">Comparte los detalles de tu idea y demos juntos el primer paso.</p>
+            <a class="contact-email" data-cms-contact-email hidden></a>
           </div>
           <form class="contact-form">
             <div class="form-row">
-              <label for="name">Nombre</label>
-              <input id="name" name="name" type="text" autocomplete="name" placeholder="Tu nombre" required>
+              <label for="name" data-cms-text="contact.nameLabel">Nombre</label>
+              <input id="name" name="name" type="text" autocomplete="name" data-cms-placeholder="contact.namePlaceholder" placeholder="Tu nombre" required>
             </div>
             <div class="form-row">
-              <label for="email">Correo electrónico</label>
-              <input id="email" name="email" type="email" autocomplete="email" placeholder="nombre@empresa.com" required>
+              <label for="email" data-cms-text="contact.emailLabel">Correo electrónico</label>
+              <input id="email" name="email" type="email" autocomplete="email" data-cms-placeholder="contact.emailPlaceholder" placeholder="nombre@empresa.com" required>
             </div>
             <div class="form-row">
-              <label for="message">¿Cómo podemos ayudarte?</label>
-              <textarea id="message" name="message" rows="3" placeholder="Cuéntanos brevemente sobre tu proyecto" required></textarea>
+              <label for="message" data-cms-text="contact.messageLabel">¿Cómo podemos ayudarte?</label>
+              <textarea id="message" name="message" rows="3" data-cms-placeholder="contact.messagePlaceholder" placeholder="Cuéntanos brevemente sobre tu proyecto" required></textarea>
             </div>
-            <button class="button" type="submit">Enviar mensaje <span aria-hidden="true">↗</span></button>
-            <p class="form-notice" role="status">Formulario de muestra: aún no envía datos. Se conectará a un correo o CRM cuando se defina el destino.</p>
+            <button class="button" type="submit"><span data-cms-text="contact.submitLabel">Enviar mensaje</span> <span aria-hidden="true">↗</span></button>
+            <p class="form-notice" data-cms-text="contact.formNotice" role="status">Formulario de muestra: aún no envía datos. Se conectará a un correo o CRM cuando se defina el destino.</p>
           </form>
         </div>
       </section>
@@ -203,15 +208,17 @@
     <footer class="site-footer">
       <div class="container footer-main">
         <a class="brand brand-footer" href="#inicio" aria-label="MI&C Ingeniería, volver al inicio">
-          <span class="brand-mark" aria-hidden="true">M<span>I</span>&amp;C</span>
-          <span class="brand-name">INGENIERÍA</span>
+          <img class="brand-image" data-cms-image="brand.logoUrl" data-cms-alt="brand.mark" alt="" hidden>
+          <span class="brand-mark" data-cms-text="brand.mark" aria-hidden="true">M<span>I</span>&amp;C</span>
+          <span class="brand-name" data-cms-text="brand.subtitle">INGENIERÍA</span>
         </a>
-        <p>Ideas sólidas.<br>Proyectos que avanzan.</p>
+        <p><span data-cms-text="footer.taglineFirst">Ideas sólidas.</span><br><span data-cms-text="footer.taglineSecond">Proyectos que avanzan.</span></p>
+        <a class="admin-link" href="admin/">Administrar contenido <span aria-hidden="true">↗</span></a>
         <a class="back-to-top" href="#inicio">Volver arriba <span aria-hidden="true">↑</span></a>
       </div>
       <div class="container footer-bottom">
         <span>© <span id="current-year">2026</span> MI&amp;C Ingeniería</span>
-        <span>Ingeniería con visión de futuro.</span>
+        <span data-cms-text="footer.slogan">Ingeniería con visión de futuro.</span>
       </div>
     </footer>
   </body>

@@ -1,0 +1,25 @@
+{
+  "name": "mi-c-ingenieria-studio",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "node ./node_modules/sanity/bin/sanity dev",
+    "build": "node ./node_modules/sanity/bin/sanity build",
+    "seed": "node ./node_modules/sanity/bin/sanity dataset import ./initial-data.ndjson production"
+  },
+  "dependencies": {
+    "react": "^19.2.2",
+    "react-dom": "^19.2.2",
+    "sanity": "^6.25.0",
+    "styled-components": "^6.1.15"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.30",
+    "typescript": "^5.8.3"
+  },
+  "overrides": {
+    "js-yaml": "3.15.2",
+    "minimatch": "11.0.1",
+    "smol-toml": "1.9.1"
+  }
+}
