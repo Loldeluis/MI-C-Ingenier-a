@@ -5,30 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#102b4e">
     <title>Administración | MI&C Ingeniería</title>
-    <style>
-      :root { color-scheme: light; font-family: "Segoe UI", sans-serif; color: #102b4e; background: #f5f9fd; }
-      * { box-sizing: border-box; }
-      body { display: grid; min-height: 100vh; margin: 0; place-items: center; padding: 24px; }
-      main { width: min(620px, 100%); padding: 36px; border: 1px solid #d7e6f3; background: #fff; }
-      .brand { margin: 0 0 30px; color: #2878c7; font-size: 13px; font-weight: 800; letter-spacing: 2px; }
-      h1 { margin: 0 0 12px; font-size: clamp(30px, 6vw, 44px); letter-spacing: -1.5px; line-height: 1.1; }
-      p, li { color: #506782; line-height: 1.7; }
-      code { padding: 2px 5px; background: #eaf4fd; color: #102b4e; }
-      a { color: #2878c7; font-weight: 700; }
-    </style>
+    <link rel="stylesheet" href="styles.css">
+    <script src="../cms-config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="app.js" defer></script>
   </head>
   <body>
-    <main>
-      <p class="brand">MI&amp;C INGENIERÍA · ADMINISTRACIÓN</p>
-      <h1>Conecta el panel de contenidos</h1>
-      <p>La administración utiliza Sanity para proteger las ediciones y guardar contenido e imágenes. El proyecto aún no está configurado.</p>
-      <ol>
-        <li>Crea un proyecto y el dataset público <code>production</code> en <a href="https://www.sanity.io/manage" rel="noreferrer">Sanity Manage</a>.</li>
-        <li>Añade <code>https://loldeluis.github.io</code> a CORS con solicitudes autenticadas habilitadas.</li>
-        <li>Define <code>SANITY_STUDIO_PROJECT_ID</code> en las variables del repositorio de GitHub Actions y ejecuta el workflow.</li>
-      </ol>
-      <p>El Project ID y el dataset son identificadores públicos; no agregues tokens al código del sitio.</p>
-      <p><a href="../">Volver al sitio</a></p>
-    </main>
+    <main id="app" aria-live="polite"></main>
+    <div id="toast" class="toast" role="status" hidden></div>
+    <dialog id="confirm-dialog">
+      <form method="dialog">
+        <h2>Confirmar eliminación</h2>
+        <p id="confirm-message">Esta acción no se puede deshacer.</p>
+        <div class="dialog-actions">
+          <button value="cancel" class="button-secondary">Cancelar</button>
+          <button value="confirm" class="button-danger">Eliminar</button>
+        </div>
+      </form>
+    </dialog>
   </body>
 </html>
