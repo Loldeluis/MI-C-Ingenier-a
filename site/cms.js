@@ -276,32 +276,33 @@ function applySettings(row, services, projects) {
   applySectionOrder(row.section_order);
 }
 
-async function supabaseGet(config, table, query) {
-  const url = new URL(`/rest/v1/${table}`, config.url);
-  Object.entries(query).forEach(([key, value]) => url.searchParams.set(key, value));
-  const response = await fetch(url, {
-    headers: { apikey: config.anonKey, Authorization: `Bearer ${config.anonKey}`, Accept: "application/json" },
-    cache: "no-store",
-  });
-  if (!response.ok) throw new Error(`Supabase respondió con HTTP ${response.status}.`);
-  return response.json();
-}
-
 async function loadPublishedContent() {
   const config = window.MIC_CMS_CONFIG;
   if (!config?.url || !config?.anonKey) {
     showCmsStatus("El CMS aún no está configurado. Se muestra el contenido de ejemplo.");
     return;
   }
+  if (!window.supabase?.createClient) {
+    showCmsStatus("No se pudo cargar el SDK de Supabase; se conserva el contenido de ejemplo.");
+    return;
+  }
   try {
-    const settings = await supabaseGet(config, "site_settings", { select: "*", id: "eq.main", limit: "1" });
-    const services = await supabaseGet(config, "services", { select: "*", published: "eq.true", order: "display_order.asc" });
-    const projects = await supabaseGet(config, "projects", { select: "*", published: "eq.true", order: "display_order.asc" });
-    if (!settings.length) {
+    const supabase = window.supabase.createClient(config.url, config.anonKey, {
+      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+    });
+    const [settingsResult, servicesResult, projectsResult] = await Promise.all([
+      supabase.from("site_settings").select("*").eq("id", "main").limit(1),
+      supabase.from("services").select("*").eq("published", true).order("display_order", { ascending: true }),
+      supabase.from("projects").select("*").eq("published", true).order("display_order", { ascending: true }),
+    ]);
+    if (settingsResult.error) throw settingsResult.error;
+    if (servicesResult.error) throw servicesResult.error;
+    if (projectsResult.error) throw projectsResult.error;
+    if (!settingsResult.data?.length) {
       showCmsStatus("No existe la configuración del sitio en Supabase. Se conserva el contenido de ejemplo.");
       return;
     }
-    applySettings(settings[0], services, projects);
+    applySettings(settingsResult.data[0], servicesResult.data || [], projectsResult.data || []);
   } catch (error) {
     console.error("No se pudo cargar el contenido publicado desde Supabase.", error);
     showCmsStatus("No se pudo cargar Supabase; se conserva el contenido de ejemplo.");

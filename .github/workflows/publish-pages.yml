@@ -37,8 +37,17 @@ jobs:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
         run: |
-          if [ -n "$SUPABASE_URL" ] && [ -n "$SUPABASE_ANON_KEY" ]; then
-            [[ "$SUPABASE_URL" =~ ^https://[a-z0-9-]+\.supabase\.co/?$ ]] || { echo "::error::SUPABASE_URL is invalid."; exit 1; }
+          if [ -z "$SUPABASE_URL" ]; then
+            echo "::error::SUPABASE_URL is not configured in GitHub Actions variables."
+            exit 1
+          fi
+          if [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "::error::SUPABASE_ANON_KEY is not configured in GitHub Actions variables."
+            exit 1
+          fi
+          if [[ "$SUPABASE_URL" != https://* ]]; then
+            echo "::error::SUPABASE_URL must use HTTPS."
+            exit 1
           fi
           node -e 'const fs=require("node:fs"); fs.writeFileSync("site/cms-config.js", `window.MIC_CMS_CONFIG = ${JSON.stringify({url:process.env.SUPABASE_URL||"",anonKey:process.env.SUPABASE_ANON_KEY||""})};\n`);'
       - name: Upload static site

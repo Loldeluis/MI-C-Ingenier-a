@@ -48,6 +48,8 @@ En GitHub Actions, abre **Settings → Secrets and variables → Actions → Var
 - `SUPABASE_URL`: por ejemplo `https://tu-proyecto.supabase.co`.
 - `SUPABASE_ANON_KEY`: clave publishable o anon pública de Supabase.
 
+El workflow no despliega si falta alguna de estas variables. El sitio público y el panel cargan el SDK oficial `@supabase/supabase-js` desde jsDelivr.
+
 Consulta `.env.example` como referencia local. No incluyas claves privadas.
 
 Para una prueba local, reemplaza temporalmente el contenido de `site/cms-config.js`:
