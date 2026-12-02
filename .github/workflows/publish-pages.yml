@@ -45,10 +45,15 @@ jobs:
             echo "::error::SUPABASE_ANON_KEY is not configured in GitHub Actions variables."
             exit 1
           fi
-          if [[ "$SUPABASE_URL" != https://* ]]; then
-            echo "::error::SUPABASE_URL must use HTTPS."
-            exit 1
-          fi
+          node -e '
+            const value = process.env.SUPABASE_URL || "";
+            let url;
+            try { url = new URL(value); } catch { console.error("::error::SUPABASE_URL is not a valid URL."); process.exit(1); }
+            if (url.protocol !== "https:" || url.hostname === "supabase.com" || url.pathname.includes("/dashboard/")) {
+              console.error("::error::SUPABASE_URL must be the project API URL (for example https://PROJECT_ID.supabase.co), not a dashboard URL.");
+              process.exit(1);
+            }
+          '
           node -e 'const fs=require("node:fs"); fs.writeFileSync("site/cms-config.js", `window.MIC_CMS_CONFIG = ${JSON.stringify({url:process.env.SUPABASE_URL||"",anonKey:process.env.SUPABASE_ANON_KEY||""})};\n`);'
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3

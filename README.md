@@ -45,7 +45,7 @@ No uses contraseñas inseguras ni las guardes en el repositorio.
 
 En GitHub Actions, abre **Settings → Secrets and variables → Actions → Variables** y crea:
 
-- `SUPABASE_URL`: por ejemplo `https://tu-proyecto.supabase.co`.
+- `SUPABASE_URL`: la API del proyecto, por ejemplo `https://<project-ref>.supabase.co`; no la URL `/dashboard/project/...`.
 - `SUPABASE_ANON_KEY`: clave publishable o anon pública de Supabase.
 
 El workflow no despliega si falta alguna de estas variables. El sitio público y el panel cargan el SDK oficial `@supabase/supabase-js` desde jsDelivr.
